@@ -57,5 +57,3 @@ test('real PostgreSQL import, source review, replays, rollback, late payout and 
   await page.getByRole('button',{name:'Inspect Refund mismatch for ORD-003'}).click();await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');
   expect(browserErrors).toEqual([]);
 });
-
-
