@@ -1,0 +1,10 @@
+export const findingTypes = ['MISSING_PAYOUT','REFUND_MISMATCH','NET_MISMATCH','UNKNOWN_ORDER','MULTIPLE_PAYOUTS'] as const;
+export type FindingType = typeof findingTypes[number];
+export type Kind = 'orders' | 'refunds' | 'payouts';
+export type Source = {kind:Kind;recordId:string;fileName:string;row:number;values?:Record<string,string>};
+export type Finding = {id:string;type:FindingType;orderId:string;expectedMinor:number|null;reportedMinor:number|null;message:string;sources:Source[]};
+export type Reconciliation = {runId:string;asOf:string;currency:'INR';summary:{orderCount:number;matchedOrderCount:number;pendingOrderCount:number;affectedOrderCount:number;expectedNetMinor:number;reportedNetMinor:number};findings:Finding[]};
+export type ImportResult = {importId:string;status:'IMPORTED'|'REPLAYED';insertedRows:number;skippedRows:number;runId:string};
+export type RowError = {row:number;field:string;reason:string};
+export type RunInfo = {runId:string;asOf:string;createdAt:string;label?:string};
+export const labels:Record<FindingType,string> = {MISSING_PAYOUT:'Missing payout',REFUND_MISMATCH:'Refund mismatch',NET_MISMATCH:'Net mismatch',UNKNOWN_ORDER:'Unknown order',MULTIPLE_PAYOUTS:'Multiple payouts'};

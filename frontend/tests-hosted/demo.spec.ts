@@ -1,0 +1,22 @@
+import {test,expect} from '@playwright/test';
+test('read-only demo supports source inspection and both snapshots while rejecting uploads',async({page})=>{
+  await page.goto('/');await expect(page.getByText('Read-only demo',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Import CSV',exact:true})).toHaveCount(0);
+  const history=await (await page.request.get('/api/v1/reconciliations')).json();
+  const baseline=history.find((r:{label:string})=>r.label==='Baseline');
+  const late=history.find((r:{label:string})=>r.label==='Late payout');
+  await page.getByRole('button',{name:'Baseline',exact:true}).click();
+  await expect(page.getByTestId('matched-count')).toHaveText('1');await expect(page.getByTestId('reported-total')).toHaveText('₹1,662.00');
+  await page.getByRole('button',{name:'Inspect Missing payout for ORD-002'}).click();
+  await expect(page.getByRole('dialog').getByText('orders.csv · row 3')).toBeVisible();await expect(page.getByRole('dialog').getByText('₹590.00',{exact:true})).toBeVisible();await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Inspect Refund mismatch for ORD-003'}).click();
+  await expect(page.getByRole('dialog').getByText('refunds.csv · row 3')).toBeVisible();await page.getByRole('dialog').getByRole('button',{name:'Done'}).click();
+  await page.getByLabel('Reconciliation run').selectOption(late.runId);
+  await expect(page.getByTestId('matched-count')).toHaveText('2');await expect(page.getByRole('button',{name:'Inspect Missing payout for ORD-002'})).toHaveCount(0);
+  const before=await (await page.request.get('/api/v1/reconciliations/latest')).json();
+  const upload=await page.request.post('/api/v1/imports/payouts',{multipart:{file:{name:'forbidden.csv',mimeType:'text/csv',buffer:Buffer.from('payout_id,order_id,reported_refund_minor,net_minor\nFORBIDDEN,ORD-002,0,59000\n')}}});
+  expect(upload.status()).toBe(403);expect((await upload.json()).message).toContain('read-only');
+  expect(await (await page.request.get('/api/v1/reconciliations/latest')).json()).toEqual(before);
+  await page.getByLabel('Reconciliation run').selectOption(baseline.runId);await expect(page.getByRole('button',{name:'Inspect Missing payout for ORD-002'})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});

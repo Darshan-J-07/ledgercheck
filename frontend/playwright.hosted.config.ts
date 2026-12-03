@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests-hosted',workers:1,timeout:45000,reporter:'line',use:{baseURL:process.env.DEMO_URL||'http://127.0.0.1:4173',launchOptions:process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}},webServer:process.env.DEMO_URL?undefined:{command:'node ../backend/hosting/preview.mjs',url:'http://127.0.0.1:4173',reuseExistingServer:true}});

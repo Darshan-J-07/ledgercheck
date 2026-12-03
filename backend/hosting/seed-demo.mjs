@@ -1,0 +1,10 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+const root=resolve(import.meta.dirname,'../..');
+const runs=await Promise.all(['baseline-result','after-late-result'].map(async name=>JSON.parse(await readFile(resolve(root,'evidence',name+'.json'),'utf8'))));
+const [baseline,late]=runs;
+if(baseline.summary.reportedNetMinor!==166200 || baseline.summary.matchedOrderCount!==1 || !baseline.findings.some(f=>f.type==='MISSING_PAYOUT') || late.summary.reportedNetMinor!==225200 || late.summary.matchedOrderCount!==2 || late.findings.some(f=>f.type==='MISSING_PAYOUT')) throw new Error('Export must come from the successful real-backend baseline and late-payout workflow.');
+const generatedAt=new Date().toISOString();
+const data={generatedAt,engine:'Spring Boot + PostgreSQL',runs,history:[{runId:late.runId,asOf:late.asOf,createdAt:generatedAt,label:'Late payout'},{runId:baseline.runId,asOf:baseline.asOf,createdAt:generatedAt,label:'Baseline'}]};
+await writeFile(resolve(import.meta.dirname,'snapshots.json'),JSON.stringify(data,null,2)+'\n');
+console.log('Seeded two immutable snapshots from verified Java/PostgreSQL responses. History timestamps identify this export, not original run creation.');

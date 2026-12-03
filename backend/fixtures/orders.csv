@@ -1,0 +1,4 @@
+order_id,gross_minor,expected_fee_minor,payout_due_date
+ORD-001,100000,2000,2026-12-04
+ORD-002,60000,1000,2026-12-04
+ORD-003,90000,1800,2026-12-04

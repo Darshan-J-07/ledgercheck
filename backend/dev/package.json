@@ -1,0 +1,1 @@
+{"name":"ledgercheck-local-postgres","version":"1.0.0","private":true,"type":"module","scripts":{"db":"node db.mjs"},"dependencies":{"embedded-postgres":"17.7.0-beta.16"}}

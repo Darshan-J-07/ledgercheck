@@ -1,0 +1,127 @@
+{
+  "runId": "4d60ec9b-271d-4ca0-aa86-f0bf60dbc610",
+  "asOf": "2026-12-04",
+  "currency": "INR",
+  "summary": {
+    "orderCount": 3,
+    "matchedOrderCount": 1,
+    "pendingOrderCount": 0,
+    "affectedOrderCount": 2,
+    "expectedNetMinor": 220200,
+    "reportedNetMinor": 166200
+  },
+  "findings": [
+    {
+      "id": "4fc22b84-12b3-4e30-bf1b-3245893aa346",
+      "type": "MISSING_PAYOUT",
+      "orderId": "ORD-002",
+      "expectedMinor": 59000,
+      "reportedMinor": null,
+      "message": "Payout was due on 2026-12-04. No payout record has arrived.",
+      "sources": [
+        {
+          "kind": "orders",
+          "recordId": "ORD-002",
+          "fileName": "orders.csv",
+          "row": 3,
+          "values": {
+            "order_id": "ORD-002",
+            "gross_minor": "60000",
+            "payout_due_date": "2026-12-04",
+            "expected_fee_minor": "1000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2adf67f2-fa55-4b32-89d8-b5ec3b66924d",
+      "type": "REFUND_MISMATCH",
+      "orderId": "ORD-003",
+      "expectedMinor": 15000,
+      "reportedMinor": 10000,
+      "message": "Recorded refunds and the payout's reported refund differ. The expected net uses recorded refunds.",
+      "sources": [
+        {
+          "kind": "orders",
+          "recordId": "ORD-003",
+          "fileName": "orders.csv",
+          "row": 4,
+          "values": {
+            "order_id": "ORD-003",
+            "gross_minor": "90000",
+            "payout_due_date": "2026-12-04",
+            "expected_fee_minor": "1800"
+          }
+        },
+        {
+          "kind": "refunds",
+          "recordId": "REF-003",
+          "fileName": "refunds.csv",
+          "row": 3,
+          "values": {
+            "order_id": "ORD-003",
+            "refund_id": "REF-003",
+            "refund_minor": "15000"
+          }
+        },
+        {
+          "kind": "payouts",
+          "recordId": "PAY-003",
+          "fileName": "payouts.csv",
+          "row": 3,
+          "values": {
+            "order_id": "ORD-003",
+            "net_minor": "78200",
+            "payout_id": "PAY-003",
+            "reported_refund_minor": "10000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3659f8c4-df32-4490-882c-f35cc68cd599",
+      "type": "NET_MISMATCH",
+      "orderId": "ORD-003",
+      "expectedMinor": 73200,
+      "reportedMinor": 78200,
+      "message": "Gross minus recorded refunds minus expected fee does not equal the reported net payout.",
+      "sources": [
+        {
+          "kind": "orders",
+          "recordId": "ORD-003",
+          "fileName": "orders.csv",
+          "row": 4,
+          "values": {
+            "order_id": "ORD-003",
+            "gross_minor": "90000",
+            "payout_due_date": "2026-12-04",
+            "expected_fee_minor": "1800"
+          }
+        },
+        {
+          "kind": "refunds",
+          "recordId": "REF-003",
+          "fileName": "refunds.csv",
+          "row": 3,
+          "values": {
+            "order_id": "ORD-003",
+            "refund_id": "REF-003",
+            "refund_minor": "15000"
+          }
+        },
+        {
+          "kind": "payouts",
+          "recordId": "PAY-003",
+          "fileName": "payouts.csv",
+          "row": 3,
+          "values": {
+            "order_id": "ORD-003",
+            "net_minor": "78200",
+            "payout_id": "PAY-003",
+            "reported_refund_minor": "10000"
+          }
+        }
+      ]
+    }
+  ]
+}

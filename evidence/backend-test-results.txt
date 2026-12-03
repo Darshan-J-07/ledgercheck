@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: dev.ledgercheck.CsvInputTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.128 s -- in dev.ledgercheck.CsvInputTest
+-------------------------------------------------------------------------------
+Test set: dev.ledgercheck.CsvPhysicalLineTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in dev.ledgercheck.CsvPhysicalLineTest
+-------------------------------------------------------------------------------
+Test set: dev.ledgercheck.LedgerIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.460 s -- in dev.ledgercheck.LedgerIntegrationTest
+-------------------------------------------------------------------------------
+Test set: dev.ledgercheck.ReadOnlyFilterTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in dev.ledgercheck.ReadOnlyFilterTest

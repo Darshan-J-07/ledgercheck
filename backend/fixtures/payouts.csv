@@ -1,0 +1,3 @@
+payout_id,order_id,reported_refund_minor,net_minor
+PAY-001,ORD-001,10000,88000
+PAY-003,ORD-003,10000,78200

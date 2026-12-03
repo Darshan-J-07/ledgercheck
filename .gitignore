@@ -1,0 +1,13 @@
+backend/target/
+backend/dev/node_modules/
+backend/dev/.data/
+frontend/node_modules/
+frontend/dist/
+.env
+.env.*
+!.env.example
+dist/
+*.log
+*.tsbuildinfo
+playwright-report/
+test-results/

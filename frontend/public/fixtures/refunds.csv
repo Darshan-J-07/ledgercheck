@@ -1,0 +1,3 @@
+refund_id,order_id,refund_minor
+REF-001,ORD-001,10000
+REF-003,ORD-003,15000
