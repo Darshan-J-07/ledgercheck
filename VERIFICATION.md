@@ -89,6 +89,12 @@ The GitHub Actions workflow runs PostgreSQL backend tests, frontend build, both 
 
 The first GitHub Actions run passed backend tests and the frontend build but failed browser installation because `ubuntu-latest` selected Ubuntu 26.04, which the pinned Playwright 1.56.1 does not support. The workflow now explicitly selects Ubuntu 24.04; application test coverage is unchanged.
 
+CI's npm install also surfaced Vite development-server advisories. The npm audit report identified Vite 7.3.8 as the non-major fix; it was pinned in the release and the frontend rebuilt. The follow-up frontend npm audit reported **0 vulnerabilities**. Both PostgreSQL-backed Chromium scenarios passed again in **28.3 seconds**, and both Worker tests passed after the update. No Vite development server is exposed by the public Worker. This npm audit does not cover Maven dependencies.
+
+The supported-runner workflow passed remotely on Linux: [run 47187368326](https://github.com/Darshan-J-07/ledgercheck/actions/runs/47187368326), commit `a070746eb47de3c701f5341ea62017c84b35def3`. It verified all 21 PostgreSQL backend tests, frontend production build, both local Chromium scenarios, Worker tests and the read-only Chromium workflow. The subsequent Vite update is checked by its own final CI run, linked in the release handoff.
+
+The patched production bundle was also pushed to Sites source commit `1df8e91f5c8127d60f4f595d312f1e9dd9a78bd9` and successfully published as version 2 at the same public URL. The current deployment identifiers are in backend/hosting/deployment.json; version 1 above records the initial live verification.
+
 ## Limits
 
 The public demo serves immutable snapshots exported by Java/PostgreSQL; Java/PostgreSQL itself is not hosted. Run locally for full imports. Comprehensive accessibility, dependency vulnerability scanning and load testing are unverified. [Initial delivery verification](backend/docs/VERIFICATION_2026-12-03.md) is retained as historical evidence; Linux CI, when successful, supersedes its Windows-only limitation for the exercised workflow.

@@ -1,9 +1,9 @@
 {
   "project_id": "appgprj_6b11c2521bc0819184aa1f2c81045d13",
   "live_url": "https://ledgercheck-portfolio.opalsquid16384.chatgpt.site",
-  "version_id": "appgprj_6b11c2521bc0819184aa1f2c81045d13~appgver_7dee59fba77881919322da0a1640aad4",
-  "deployment_id": "appgdep_6b11c3a8a800819198d181082360556d",
-  "sites_source_commit": "cb74a6cf9a3dd520e4c9d95ba9740157cc36f6ce",
+  "version_id": "appgprj_6b11c2521bc0819184aa1f2c81045d13~appgver_0c61088ccda081918ace16f1e9a5e9b6",
+  "deployment_id": "appgdep_6b11c6662eec8191ad92a9c69404ace6",
+  "sites_source_commit": "1df8e91f5c8127d60f4f595d312f1e9dd9a78bd9",
   "access_mode": "public",
   "runtime": "read-only Worker serving snapshots exported from Java/PostgreSQL"
 }

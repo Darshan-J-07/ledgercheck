@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-03T19:26:07.155Z",
+  "generatedAt": "2026-12-03T19:41:11.883Z",
   "engine": "Spring Boot + PostgreSQL",
   "runs": [
     {
-      "runId": "4d60ec9b-271d-4ca0-aa86-f0bf60dbc610",
+      "runId": "361ccd16-ac33-4118-b441-cc6177f900f0",
       "asOf": "2026-12-04",
       "currency": "INR",
       "summary": {
@@ -16,7 +16,7 @@
       },
       "findings": [
         {
-          "id": "4fc22b84-12b3-4e30-bf1b-3245893aa346",
+          "id": "d0ececcc-06dd-45a6-9e6e-8152ade4c19d",
           "type": "MISSING_PAYOUT",
           "orderId": "ORD-002",
           "expectedMinor": 59000,
@@ -38,7 +38,7 @@
           ]
         },
         {
-          "id": "2adf67f2-fa55-4b32-89d8-b5ec3b66924d",
+          "id": "3f80e8f3-0e44-4cf1-8601-ecde69ce29a1",
           "type": "REFUND_MISMATCH",
           "orderId": "ORD-003",
           "expectedMinor": 15000,
@@ -83,7 +83,7 @@
           ]
         },
         {
-          "id": "3659f8c4-df32-4490-882c-f35cc68cd599",
+          "id": "de6144a3-336f-4add-9310-c8bced0d7223",
           "type": "NET_MISMATCH",
           "orderId": "ORD-003",
           "expectedMinor": 73200,
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "runId": "5c8abee6-fa53-479a-b7ff-369f8fbf3af8",
+      "runId": "0be5dbd0-1b55-4d2b-82d7-a6715e0deff5",
       "asOf": "2026-12-04",
       "currency": "INR",
       "summary": {
@@ -143,7 +143,7 @@
       },
       "findings": [
         {
-          "id": "8115cfda-f23d-49e3-bb7b-eec3e4f97c0a",
+          "id": "5013de1f-1321-4f1a-a4e6-76b0f7ec01f5",
           "type": "REFUND_MISMATCH",
           "orderId": "ORD-003",
           "expectedMinor": 15000,
@@ -188,7 +188,7 @@
           ]
         },
         {
-          "id": "a2a7df68-666d-4b92-b5ed-cf9385f5b2a5",
+          "id": "35b479cc-18b4-467c-9597-156d65b9354f",
           "type": "NET_MISMATCH",
           "orderId": "ORD-003",
           "expectedMinor": 73200,
@@ -237,15 +237,15 @@
   ],
   "history": [
     {
-      "runId": "5c8abee6-fa53-479a-b7ff-369f8fbf3af8",
+      "runId": "0be5dbd0-1b55-4d2b-82d7-a6715e0deff5",
       "asOf": "2026-12-04",
-      "createdAt": "2026-12-03T19:26:07.155Z",
+      "createdAt": "2026-12-03T19:41:11.883Z",
       "label": "Late payout"
     },
     {
-      "runId": "4d60ec9b-271d-4ca0-aa86-f0bf60dbc610",
+      "runId": "361ccd16-ac33-4118-b441-cc6177f900f0",
       "asOf": "2026-12-04",
-      "createdAt": "2026-12-03T19:26:07.155Z",
+      "createdAt": "2026-12-03T19:41:11.883Z",
       "label": "Baseline"
     }
   ]

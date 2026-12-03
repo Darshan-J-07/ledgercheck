@@ -2,6 +2,9 @@ name: Verify LedgerCheck
 on: [push, pull_request]
 permissions:
   contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   release:
     # Playwright 1.56 supports Ubuntu 24.04; ubuntu-latest has moved to 26.04.
